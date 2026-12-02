@@ -1,0 +1,17 @@
+# Wi-Fi passwords and any other secrets stay on your computer
+secrets.h
+.env
+.env.*
+!.env.example
+
+# Arduino IDE / build output
+build/
+*.bin
+*.elf
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
