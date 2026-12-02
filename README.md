@@ -1,6 +1,6 @@
 # Someone Is Home
 
-*Mandy Chen, 2026. Light, paper, wood, microcontroller, and a website.*
+*Mandy Chen, 2026. Light, paper, a microcontroller, and a website.*
 
 A small apartment building sits on my shelf. Most nights it's dark. Then a window turns on, warm and yellow behind a sheet of paper, and I know that somewhere, someone is looking at my website.
 
@@ -12,7 +12,7 @@ My website is my digital home. This building is its physical counterpart, a digi
 
 It doesn't count, rank, or notify. It doesn't know who anyone is, where they are, or how long they stayed last time. A visitor here is only a lit window, and only for as long as they're around. I'm not interested in how popular the site is. I want the people who stop by to have a small, temporary presence in my room.
 
-There's also a button. Pressing it plays a short music-box melody I wrote for the building. It has nothing to do with the visitors. It's just for whoever is in the room with it.
+There's also a button. Pressing it plays a short music-box melody. It has nothing to do with the visitors. It's just for whoever is in the room with it.
 
 ### Where it comes from
 
