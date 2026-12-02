@@ -16,6 +16,8 @@ const EXPIRE_MS = 30_000;
 const MAX_SESSIONS = 500; // a ceiling so junk ids can't grow the set forever
 const RATE_LIMIT_PER_MIN = 120; // per network; a classroom shares one address
 const ID_PATTERN = /^[A-Za-z0-9-]{16,64}$/;
+// My other site sends heartbeats here too, so both count as being home.
+const OTHER_SITES = new Set(["https://bymandychen.com", "https://www.bymandychen.com"]);
 
 type Command = (string | number)[];
 
@@ -51,10 +53,11 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  // Only pages on this same site may send heartbeats.
+  // Only pages on this site (or my diary site) may send heartbeats.
   const origin = request.headers.get("origin");
   const host = request.headers.get("host");
-  if (!origin || !host || new URL(origin).host !== host) {
+  const sameSite = !!origin && !!host && URL.canParse(origin) && new URL(origin).host === host;
+  if (!origin || !(sameSite || OTHER_SITES.has(origin))) {
     return Response.json({ error: "forbidden" }, { status: 403, headers: noStore });
   }
 

@@ -4,10 +4,16 @@ These two files are copies of what runs on [mandyychen.com](https://mandyychen.c
 
 ```text
 website-integration/
-└── app/
-    ├── api/presence/route.ts      the backend: receives heartbeats, returns the count
-    └── _components/Presence.tsx   the browser side: sends a heartbeat every 10 s
+├── app/
+│   ├── api/presence/route.ts      the backend: receives heartbeats, returns the count
+│   └── _components/Presence.tsx   the browser side: sends a heartbeat every 10 s
+└── other-site/
+    └── Presence.astro             the same heartbeat for a second, static site
 ```
+
+### A second site
+
+Visitors to my diary, [bymandychen.com](https://bymandychen.com), light windows too. It's a static Astro site, so it can't run the backend itself; instead `other-site/Presence.astro` (included in its page layout) sends its heartbeats to `https://mandyychen.com/api/presence`, and the route accepts that origin through its `OTHER_SITES` list. The script sends a plain-text body with `mode: "no-cors"`, so the browser doesn't need a CORS preflight, and it never reads the reply.
 
 They assume a **Next.js (App Router) site deployed on Vercel**. If your site is plain HTML on GitHub Pages, it can't run `route.ts`, because static hosts don't run server code. You'd need a separate small backend instead.
 
