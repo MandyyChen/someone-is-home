@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <rect width="760" height="470" fill="#ffffff"/>
+  <text x="24" y="34" font-size="18" font-weight="bold" fill="#111">Someone Is Home: wiring (XIAO ESP32C6)</text>
+  <text x="24" y="56" fill="#555">Solid = MVP (3 windows). Dashed = optional buzzer + button.</text>
+
+  <!-- board -->
+  <rect x="40" y="90" width="150" height="320" rx="6" fill="#f2f2f2" stroke="#111" stroke-width="2"/>
+  <text x="115" y="118" text-anchor="middle" font-weight="bold">XIAO</text>
+  <text x="115" y="136" text-anchor="middle">ESP32C6</text>
+  <g fill="#111">
+    <text x="178" y="174" text-anchor="end">D0</text>
+    <text x="178" y="234" text-anchor="end">D1</text>
+    <text x="178" y="294" text-anchor="end">D2</text>
+    <text x="178" y="344" text-anchor="end" fill="#777">D3</text>
+    <text x="178" y="384" text-anchor="end" fill="#777">D4</text>
+    <text x="60" y="400" fill="#111">GND</text>
+  </g>
+
+  <!-- GND rail -->
+  <line x1="690" y1="160" x2="690" y2="440" stroke="#111" stroke-width="2"/>
+  <line x1="60" y1="410" x2="60" y2="440" stroke="#111" stroke-width="2"/>
+  <line x1="60" y1="440" x2="690" y2="440" stroke="#111" stroke-width="2"/>
+  <text x="700" y="300" fill="#111">GND</text>
+
+  <!-- one LED branch: y = row -->
+  <g id="branch" stroke="#111" stroke-width="2" fill="none">
+    <line x1="190" y1="170" x2="270" y2="170"/>
+    <!-- resistor zigzag -->
+    <polyline points="270,170 280,160 295,180 310,160 325,180 340,160 350,170"/>
+    <line x1="350" y1="170" x2="450" y2="170"/>
+    <!-- LED triangle + bar -->
+    <polygon points="450,155 450,185 480,170" fill="#E9CA30"/>
+    <line x1="480" y1="155" x2="480" y2="185"/>
+    <line x1="480" y1="170" x2="690" y2="170"/>
+    <!-- light arrows -->
+    <line x1="462" y1="150" x2="474" y2="136"/>
+    <line x1="472" y1="152" x2="484" y2="138"/>
+  </g>
+  <use href="#branch" y="60"/>
+  <use href="#branch" y="120"/>
+
+  <g fill="#111">
+    <text x="310" y="150" text-anchor="middle">220 Ω</text>
+    <text x="440" y="200" text-anchor="end" font-size="12">long leg (+)</text>
+    <text x="490" y="200" font-size="12">short leg (–)</text>
+    <text x="560" y="164">window 1</text>
+    <text x="560" y="224">window 2</text>
+    <text x="560" y="284">window 3</text>
+  </g>
+
+  <!-- optional buzzer -->
+  <g stroke="#777" stroke-width="2" fill="none" stroke-dasharray="6 4">
+    <line x1="190" y1="340" x2="420" y2="340"/>
+    <line x1="460" y1="340" x2="690" y2="340"/>
+    <line x1="190" y1="380" x2="420" y2="380"/>
+    <line x1="460" y1="380" x2="690" y2="380"/>
+  </g>
+  <rect x="420" y="326" width="40" height="28" rx="14" fill="#fff" stroke="#777" stroke-width="2"/>
+  <text x="440" y="345" text-anchor="middle" font-size="11" fill="#777">BZ</text>
+  <g stroke="#777" stroke-width="2"><line x1="420" y1="372" x2="460" y2="372"/><line x1="440" y1="372" x2="440" y2="366"/></g>
+  <circle cx="422" cy="380" r="3" fill="#777"/><circle cx="458" cy="380" r="3" fill="#777"/>
+  <text x="250" y="332" fill="#777" font-size="12">passive buzzer (+ side to D3)</text>
+  <text x="250" y="372" fill="#777" font-size="12">push button (INPUT_PULLUP)</text>
+</svg>
