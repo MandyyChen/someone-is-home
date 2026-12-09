@@ -61,7 +61,7 @@ unsigned long lastWifiAttempt = 0;
 
 // The LEDs aren't wired in reading order. This lists them by where they sit on the
 // building (top row left to right, then down), so demo mode fills it like the website does.
-const int FILL_ORDER[] = {12, 11, 10, 8, 9, 13, 14, 15, 0, 1, 2, 3, 5, 6, 7, 4};
+const int FILL_ORDER[] = {12, 11, 10, 8, 9, 15, 14, 13, 0, 1, 2, 3, 5, 6, 7, 4};
 
 uint16_t firstN(int count) {     // presence-style: light `count` windows in reading order
   count = constrain(count, 0, TOTAL_WINDOWS);

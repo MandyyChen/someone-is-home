@@ -20,7 +20,7 @@ export const WINDOW_COUNT = 16;
 // The LEDs aren't wired in reading order, so this lists them by where they sit
 // on the building: top row left to right, then the next row down.
 // Keep in step with LED_FOR_CELL in the twin (bymandychen SomeoneIsHome.astro).
-export const FILL_ORDER = [12, 11, 10, 8, 9, 13, 14, 15, 0, 1, 2, 3, 5, 6, 7, 4];
+export const FILL_ORDER = [12, 11, 10, 8, 9, 15, 14, 13, 0, 1, 2, 3, 5, 6, 7, 4];
 
 // My other site sends heartbeats here too, so both count as being home.
 const OTHER_SITES = new Set(["https://bymandychen.com", "https://www.bymandychen.com"]);
