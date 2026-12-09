@@ -1,15 +1,36 @@
 # Website integration
 
-These two files are copies of what runs on [mandyychen.com](https://mandyychen.com). The live versions live in my portfolio repo, not here; these are for reading and reusing.
+These files are copies of what runs on [mandyychen.com](https://mandyychen.com) and [bymandychen.com](https://bymandychen.com). The live versions live in my portfolio repo, not here; these are for reading and reusing.
 
 ```text
 website-integration/
 ├── app/
-│   ├── api/presence/route.ts      the backend: receives heartbeats, returns the count
-│   └── _components/Presence.tsx   the browser side: sends a heartbeat every 10 s
-└── other-site/
-    └── Presence.astro             the same heartbeat for a second, static site
+│   ├── api/presence/route.ts          heartbeats in; the building's state out
+│   ├── api/presence/store.ts          shared helpers: Redis, origin check, building state
+│   ├── api/presence/windows/route.ts  play mode: clicks from the digital twin
+│   └── _components/Presence.tsx       the browser side: sends a heartbeat every 10 s
+├── other-site/
+│   └── Presence.astro                 the same heartbeat for a second, static site
+└── twin/
+    ├── SomeoneIsHome.astro            the digital twin: SVG building + two modes
+    └── someone-is-home.astro          the page it lives on (bymandychen.com/someone-is-home)
 ```
+
+### What the building reads
+
+`GET /api/presence` answers with the whole building:
+
+```json
+{"active": 3, "mode": "presence", "windows": "1110000000000000"}
+```
+
+- `active` is the number of visible tabs.
+- `windows` is 16 characters, window 1 first.
+- In **presence** mode the API lights the first `active` windows, up to 16.
+- In **play** mode it returns whatever visitors switched on in the twin: `POST /api/presence/windows` with `{"window": 0-15, "on": true}`, or `{"mode": "presence" | "interactive"}`.
+- Play mode lives in a Redis hash that expires after 90 s without a click, so the building always drifts back to presence.
+- The ESP32 and the twin read the same answer, so they always agree.
+- The twin is on a different domain, so the API sends a CORS header for bymandychen.com only.
 
 ### A second site
 

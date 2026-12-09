@@ -1,10 +1,10 @@
 # Someone Is Home
 
-*Mandy Chen, 2026. Light, paper, a microcontroller, and a website.*
+*Mandy Chen, 2026. Foam board, 3D-printed frames and residents, sixteen lights, two microcontrollers, and a website.*
 
-A small apartment building sits on my shelf. Most nights it's dark. Then a window turns on, warm and yellow behind a sheet of paper, and I know that somewhere, someone is looking at my website.
+A small apartment building sits on my shelf. Most nights it's dark. Then one of its sixteen windows turns on, and I know that somewhere, someone is looking at my website.
 
-I make a lot of things for the internet, and the internet is strangely quiet. People come to [mandyychen.com](https://mandyychen.com), look around, and leave, and I never feel any of it. Analytics can tell me how many, but a number never feels like a person was there. I wanted to feel it the way you feel a neighbor coming home: a light switching on across the street, nothing more.
+I make a lot of things for the internet, and the internet is strangely quiet. People come to [mandyychen.com](https://mandyychen.com) and [bymandychen.com](https://bymandychen.com), look around, and leave, and I never feel any of it. Analytics can tell me how many, but a number never feels like a person was there. I wanted to feel it the way you feel a neighbor coming home: a light switching on across the street, nothing more.
 
 Each window in the building is one visitor, here right now. When someone arrives, a window lights up. When another person comes, another one does. When they leave, their window goes dark again. Over a day the building fills and empties, a small record of an otherwise invisible community passing through a space I made.
 
@@ -12,7 +12,9 @@ My website is my digital home. This building is its physical counterpart, a digi
 
 It doesn't count, rank, or notify. It doesn't know who anyone is, where they are, or how long they stayed last time. A visitor here is only a lit window, and only for as long as they're around. I'm not interested in how popular the site is. I want the people who stop by to have a small, temporary presence in my room.
 
-There's also a button. Pressing it plays a short music-box melody. It has nothing to do with the visitors. It's just for whoever is in the room with it.
+The building has residents of its own: small cats and potted plants sitting in some of the apartments and by the front, so it looks lived in even when it's dark.
+
+It also has a twin online, at [bymandychen.com/someone-is-home](https://bymandychen.com/someone-is-home). There you can watch the windows light up with everyone else who's here, or reach in and switch a light on in my room yourself.
 
 ### Where it comes from
 
@@ -33,8 +35,8 @@ It sits alongside work I love:
 
 ### How it's made
 
-While a page on my site is open, the browser quietly says "still here" every few seconds using a random, throwaway id. The site keeps track of who has checked in recently. An ESP32 microcontroller inside the building asks how many people are home and lights that many windows.
+While a page on one of my sites is open, the browser quietly says "still here" every few seconds using a random, throwaway id. The site keeps track of who has checked in recently. Behind the building, two small microcontrollers share the work: one asks the website who's home and lights the first eight windows, and passes the rest to the second, which lights the other eight.
 
-To build your own, start with the [build guide](documentation/build-guide.md), the [wiring diagram](schematics/wiring.svg), and the [website code](website-integration/).
+The [technical notes](documentation/technical-notes.md) cover the circuit, the protocol between the two boards, and what's finished. The code is in [`arduino/`](arduino/) and [`website-integration/`](website-integration/).
 
 *Made for Hardware for People at Yale, Fall 2026.*
